@@ -7,7 +7,7 @@ const { Course, User } = require('../models');
 
 const router = express.Router();
 
-// the same query options get used for both GET routes, so keep them in one spot
+// the same query options get used for both GET routes
 const courseQuery = {
   attributes: { exclude: ['createdAt', 'updatedAt'] },
   include: [{
@@ -17,8 +17,7 @@ const courseQuery = {
   }],
 };
 
-// sends a 400 with the validation messages if that's what went wrong,
-// otherwise hands the error off to the global handler
+// sends a 400 with the validation messages 
 function handleValidationError(error, res) {
   if (error.name === 'SequelizeValidationError' || error.name === 'SequelizeUniqueConstraintError') {
     const errors = error.errors.map((err) => err.message);
@@ -27,13 +26,13 @@ function handleValidationError(error, res) {
   throw error;
 }
 
-// GET /api/courses - all courses, with their owner attached
+// GET /api/courses all courses
 router.get('/', asyncHandler(async (req, res) => {
   const courses = await Course.findAll(courseQuery);
   res.status(200).json(courses);
 }));
 
-// GET /api/courses/:id - one course, with its owner attached
+// GET /api/courses/:id a course 
 router.get('/:id', asyncHandler(async (req, res) => {
   const course = await Course.findByPk(req.params.id, courseQuery);
 
@@ -44,7 +43,7 @@ router.get('/:id', asyncHandler(async (req, res) => {
   }
 }));
 
-// POST /api/courses - creates a course owned by the logged in user
+// POST /api/courses creates a course owned by the logged in user
 router.post('/', authenticateUser, asyncHandler(async (req, res) => {
   try {
     const { title, description, estimatedTime, materialsNeeded } = req.body;
@@ -64,7 +63,7 @@ router.post('/', authenticateUser, asyncHandler(async (req, res) => {
   }
 }));
 
-// PUT /api/courses/:id - updates a course, owner only
+// PUT /api/courses/:id updates a course, owner only
 router.put('/:id', authenticateUser, asyncHandler(async (req, res) => {
   const course = await Course.findByPk(req.params.id);
 
@@ -80,9 +79,7 @@ router.put('/:id', authenticateUser, asyncHandler(async (req, res) => {
   try {
     const { title, description, estimatedTime, materialsNeeded } = req.body;
 
-    // Sequelize quietly ignores undefined, so a missing title/description
-    // becomes null here. That way the model's validation still catches it.
-    // The optional fields only change if they were actually sent.
+//sequelize ignored undefined
     const changes = { title: title ?? null, description: description ?? null };
     if (estimatedTime !== undefined) changes.estimatedTime = estimatedTime;
     if (materialsNeeded !== undefined) changes.materialsNeeded = materialsNeeded;
@@ -94,7 +91,7 @@ router.put('/:id', authenticateUser, asyncHandler(async (req, res) => {
   }
 }));
 
-// DELETE /api/courses/:id - deletes a course, owner only
+// DELETE /api/courses/:id deletes a course, owner only
 router.delete('/:id', authenticateUser, asyncHandler(async (req, res) => {
   const course = await Course.findByPk(req.params.id);
 

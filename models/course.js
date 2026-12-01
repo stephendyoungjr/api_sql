@@ -5,7 +5,7 @@ const { Model } = require('sequelize');
 module.exports = (sequelize, DataTypes) => {
   class Course extends Model {
     static associate(models) {
-      // every course belongs to exactly one user (its owner)
+      // every course belongs to exactly one user (the owner)
       Course.belongsTo(models.User, {
         as: 'user',
         foreignKey: {

@@ -6,7 +6,8 @@ const bcrypt = require('bcryptjs');
 module.exports = (sequelize, DataTypes) => {
   class User extends Model {
     static associate(models) {
-      // one user can teach a bunch of courses
+      // one user can teach a more than one
+      //  of courses
       User.hasMany(models.Course, {
         as: 'courses',
         foreignKey: {
@@ -37,7 +38,7 @@ module.exports = (sequelize, DataTypes) => {
     emailAddress: {
       type: DataTypes.STRING,
       allowNull: false,
-      // the unique constraint is also enforced by the database itself
+      // the unique constraint 
       unique: { msg: 'That email address is already in use' },
       validate: {
         notNull: { msg: 'Please provide an email address' },
@@ -48,8 +49,7 @@ module.exports = (sequelize, DataTypes) => {
     password: {
       type: DataTypes.STRING,
       allowNull: false,
-      // Hash the password as soon as it's set so the plain text never gets
-      // saved. If the value is empty we skip setting it, which lets the
+      // Hash the password as soon as it's set so the plain text never gets saved
       // notNull check below catch it and send back a proper error.
       set(val) {
         if (val) {

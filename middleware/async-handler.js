@@ -1,7 +1,7 @@
 'use strict';
 
-// Wraps an async route so any error it throws gets passed to next()
-// instead of crashing the request. Saves us a try/catch in every route.
+// Wraps an async route so any error it throws gets passed to the next()
+
 exports.asyncHandler = (cb) => {
   return async (req, res, next) => {
     try {

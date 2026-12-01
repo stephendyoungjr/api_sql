@@ -4,14 +4,11 @@ const auth = require('basic-auth');
 const bcrypt = require('bcryptjs');
 const { User } = require('../models');
 
-// Checks the email/password from the Authorization header.
-// If they're good, the user gets attached to the request as req.currentUser.
-// If not, we stop right here with a 401.
+// Checks the email/password from the Authorization header
 exports.authenticateUser = async (req, res, next) => {
   let message;
 
-  // pull the credentials out of the Authorization header
-  // (parse works on the raw header string, so it behaves the same across basic-auth versions)
+  // get credentials out of the Authorization header
   const credentials = auth.parse(req.get('Authorization') || '');
 
   if (credentials && credentials.name && credentials.pass) {

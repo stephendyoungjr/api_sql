@@ -7,19 +7,19 @@ const { sequelize } = require('./models');
 const userRoutes = require('./routes/users');
 const courseRoutes = require('./routes/courses');
 
-// variable to enable global error logging
+// variable for global error logging
 const enableGlobalErrorLogging = process.env.ENABLE_GLOBAL_ERROR_LOGGING === 'true';
 
 // create the Express app
 const app = express();
 
-// let Express read JSON request bodies
+// let Express read JSON requests 
 app.use(express.json());
 
-// morgan logs each request to the console
+
 app.use(morgan('dev'));
 
-// quick check that we can actually talk to the database
+// quick check of database connection 
 (async () => {
   try {
     await sequelize.authenticate();
@@ -29,14 +29,14 @@ app.use(morgan('dev'));
   }
 })();
 
-// friendly greeting for the root route
+// greeting for the root route
 app.get('/', (req, res) => {
   res.json({
     message: 'Welcome to the REST API project!',
   });
 });
 
-// hook up the routes
+// Routes
 app.use('/api/users', userRoutes);
 app.use('/api/courses', courseRoutes);
 
@@ -59,10 +59,10 @@ app.use((err, req, res, next) => {
   });
 });
 
-// set our port
+// set up port 
 app.set('port', process.env.PORT || 5000);
 
-// start listening on our port
+// start listening to port
 const server = app.listen(app.get('port'), () => {
   console.log(`Express server is listening on port ${server.address().port}`);
 });
