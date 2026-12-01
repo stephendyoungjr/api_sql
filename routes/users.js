@@ -7,7 +7,7 @@ const { User } = require('../models');
 
 const router = express.Router();
 
-// GET /api/users  returns the logged in user (minus the private stuff)
+// GET /api/users  returns the logged in user 
 router.get('/', authenticateUser, asyncHandler(async (req, res) => {
   const { id, firstName, lastName, emailAddress } = req.currentUser;
   res.status(200).json({ id, firstName, lastName, emailAddress });
