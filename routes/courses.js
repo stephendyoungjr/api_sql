@@ -91,9 +91,16 @@ router.put('/:id', authenticateUser, asyncHandler(async (req, res) => {
   }
 }));
 
+
+
+
 // DELETE /api/courses/:id deletes a course, owner only
+// router.delete('/:id', authenticateUser, asyncHandler(async (req, res) => {
+//   const course = await Course.findByPk(req.params.id);
+
 router.delete('/:id', authenticateUser, asyncHandler(async (req, res) => {
   const course = await Course.findByPk(req.params.id);
+  
 
   if (!course) {
     return res.status(404).json({ message: 'Course not found' });
